@@ -1,0 +1,15 @@
+server:
+  base_url: "http://127.0.0.1:8000"
+  timeout_seconds: 30
+  poll_interval_seconds: 60
+
+agent:
+  agent_id: ""
+  state_dir: "/var/lib/workstation-agent"
+  playbook_cache_dir: "/var/lib/workstation-agent/playbooks"
+  log_level: "info"
+  ansible_binary: "ansible-playbook"
+
+auth:
+  registration_token: "bootstrap-token-from-control-plane"
+  bearer_token: ""

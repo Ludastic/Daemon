@@ -1,0 +1,15 @@
+[Unit]
+Description=Workstation Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/workstation-agent -config /etc/workstation-agent/config.yaml
+Restart=always
+RestartSec=10
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if command -v systemctl >/dev/null 2>&1; then
+    if [ "$1" = "remove" ]; then
+        systemctl --no-reload disable workstation-agent.service >/dev/null 2>&1 || true
+        systemctl stop workstation-agent.service >/dev/null 2>&1 || true
+    fi
+fi
+
+exit 0

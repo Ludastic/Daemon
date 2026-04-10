@@ -1,0 +1,12 @@
+Package: workstation-agent
+Version: __VERSION__
+Section: admin
+Priority: optional
+Architecture: __ARCH__
+Maintainer: ATitlianov <noreply@example.com>
+Depends: systemd
+Description: Pull-based workstation configuration agent
+ Pull-based Linux agent for centralized workstation configuration management.
+ The agent registers in the control plane, polls desired state, downloads
+ Ansible artifacts, executes them locally and reports inventory and execution
+ events back to the server.

@@ -1,0 +1,20 @@
+#!/bin/sh
+set -e
+
+mkdir -p /var/lib/workstation-agent
+mkdir -p /var/lib/workstation-agent/playbooks
+mkdir -p /etc/workstation-agent
+
+chmod 0755 /var/lib/workstation-agent
+chmod 0755 /var/lib/workstation-agent/playbooks
+chmod 0755 /etc/workstation-agent
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload || true
+    systemctl enable workstation-agent.service >/dev/null 2>&1 || true
+    if [ "$1" = "configure" ] && systemctl is-active --quiet workstation-agent.service; then
+        systemctl try-restart workstation-agent.service || true
+    fi
+fi
+
+exit 0
